@@ -1,20 +1,13 @@
-import TruckCard from '../components/TruckCard'
-import TruckForm from '../components/TruckForm'
+const TRUCK_IMAGES = ['/cargo.jpg', '/cargo1.avif', '/hero.jpg']
 
 export default function Trucks() {
-  const sampleTrucks = [
-    { capacity: '5 tons', location: 'Kigali', owner: 'Jean' },
-    { capacity: '10 tons', location: 'Muhanga', owner: 'Marie' },
-  ]
-
   return (
-    <div>
-      <h1>Trucks</h1>
-      <TruckForm />
-      <h2>Available trucks</h2>
-      {sampleTrucks.map((truck, i) => (
-        <TruckCard key={i} {...truck} />
-      ))}
+    <div className="min-h-[60vh] flex flex-col items-center justify-center py-20 px-6">
+      <div className="trucks-image-stack">
+        {TRUCK_IMAGES.map((src) => (
+          <img key={src} src={src} alt="" />
+        ))}
+      </div>
     </div>
   )
 }

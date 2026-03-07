@@ -1,33 +1,88 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 export default function Login() {
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { login, isShipper } = useAuth()
+  const from = (location.state as { from?: { pathname: string } })?.from?.pathname ?? '/profile'
+
+  useEffect(() => {
+    if (isShipper) navigate(from, { replace: true })
+  }, [isShipper, navigate, from])
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    // TODO: login
+    if (!phone.trim()) return
+    login(phone.trim(), 'shipper')
+    navigate(from, { replace: true })
   }
 
   return (
-    <div>
-      <h1>Login</h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Phone"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <button type="submit">Login</button>
-      </form>
-      <Link to="/register">Register</Link>
+    <div className="min-h-screen flex items-center justify-center bg-sand relative overflow-hidden py-16 px-6">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-accent/12 blur-3xl" />
+        <div className="absolute top-1/2 -left-40 w-96 h-96 rounded-full bg-sidebar/10 blur-3xl" />
+        <div className="absolute bottom-10 right-1/4 w-72 h-72 rounded-full bg-accent/8 blur-2xl" />
+        <div className="absolute top-1/4 left-1/3 w-64 h-64 rounded-full bg-sidebar/8 blur-2xl" />
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
+        <Link to="/" className="inline-block text-sidebar font-bold text-xl mb-8">
+          LoadLink Rwanda
+        </Link>
+        <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl shadow-stone-300/50 border border-stone-100 p-8 sm:p-10">
+          <h1 className="text-2xl font-bold text-stone-800 tracking-tight">
+            Shipper login
+          </h1>
+          <p className="text-stone-500 mt-1.5">
+            Sign in to your dashboard
+          </p>
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <div>
+              <label htmlFor="phone" className="block text-sm font-semibold text-stone-700 mb-2">
+                Phone number
+              </label>
+              <input
+                id="phone"
+                type="tel"
+                placeholder="+250 788 123 456"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full px-4 py-3.5 rounded-xl bg-cream/80 border border-stone-200 text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-sidebar focus:ring-2 focus:ring-sidebar/20 transition-all"
+              />
+            </div>
+            <div>
+              <label htmlFor="password" className="block text-sm font-semibold text-stone-700 mb-2">
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3.5 rounded-xl bg-cream/80 border border-stone-200 text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-sidebar focus:ring-2 focus:ring-sidebar/20 transition-all"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full py-3.5 bg-sidebar text-white font-semibold rounded-xl hover:bg-sidebar-hover transition-all shadow-lg hover:shadow-xl hover:shadow-sidebar/25 hover:-translate-y-0.5"
+            >
+              Sign in
+            </button>
+          </form>
+          <p className="mt-6 text-center text-stone-500 text-sm">
+            Don&apos;t have an account?{' '}
+            <Link to="/register" className="text-sidebar font-semibold hover:underline">
+              Register as shipper
+            </Link>
+          </p>
+        </div>
+      </div>
     </div>
   )
 }

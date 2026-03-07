@@ -4,9 +4,9 @@ import Footer from './Footer'
 
 export default function Layout() {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col bg-sand">
       <Header />
-      <main>
+      <main className="flex-1 p-8">
         <Outlet />
       </main>
       <Footer />
